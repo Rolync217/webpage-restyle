@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moving parts</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: sans-serif; margin: 0; }
+  section { min-height: 1100px; padding: 40px; }
+  .reveal { opacity: 0; transition: opacity 0.3s; }
+  .reveal.in { opacity: 1; }
+  .stuck { opacity: 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="hero">
+    <h1>Search what professionals<br>are saying.</h1>
+    <p>A sentence that never changes.</p>
+    <p id="typing"></p>
+  </section>
+  <section id="middle"><p>Filler so the fade-in sits far down a smooth-scrolling page.</p></section>
+  <section id="later">
+    <h2 class="reveal">Fades in when you scroll here</h2>
+    <p class="stuck">A fade-in that broke and never shows</p>
+  </section>
+</main>
+<script>
+  // A demo that types a question out, forever, like a chat mock-up.
+  const full = 'What are founders saying about finding the right market?';
+  let i = 0;
+  setInterval(() => { i = (i + 1) % (full.length + 1); document.getElementById('typing').textContent = full.slice(0, i); }, 40);
+  // Reveal on scroll, like Apple's fade-ups.
+  new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')))
+    .observe(document.querySelector('.reveal'));
+</script>
+</body>
+</html>

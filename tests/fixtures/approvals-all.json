@@ -1,0 +1,7 @@
+{
+  "approved": [
+    { "id": "heading:h2 Simple, honest pricing", "allow": "changed", "reason": "Q3: user picked the new pricing heading" },
+    { "id": "cta:Book a demo -> /demo", "allow": "missing", "reason": "Q4: user dropped the demo button" },
+    { "id": "nav:Blog -> /blog", "allow": "missing", "reason": "Q4: blog moved to the footer later" }
+  ]
+}

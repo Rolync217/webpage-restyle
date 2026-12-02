@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interactive parts</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  section { min-height: 900px; padding: 40px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .hero h1 { animation: rise 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+  .card { opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .card.in { opacity: 1; transform: none; }
+  .btn { transition: background-color 0.2s ease; }
+  [role="tabpanel"][hidden], #menu[hidden] { display: none; }
+</style>
+</head>
+<body>
+<section class="hero"><h1>Animated headline</h1>
+  <div role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="p1">Overview</button>
+    <button role="tab" aria-selected="false" aria-controls="p2">Specs</button>
+  </div>
+  <div role="tabpanel" id="p1">Overview panel</div>
+  <div role="tabpanel" id="p2" hidden>Specs panel</div>
+  <button class="btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" id="mbtn">Products</button>
+  <ul id="menu" hidden><li>One</li><li>Two</li></ul>
+  <details><summary>How does it work?</summary><p>Like this.</p></details>
+  <button class="btn" aria-expanded="false">Buy now</button>
+  <a href="https://example.com/away" aria-expanded="false">Elsewhere</a>
+</section>
+<section><div class="card">Card that slides in</div></section>
+<script>
+  document.querySelectorAll('[role=tab]').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
+  }));
+  const m = document.getElementById('mbtn');
+  m.addEventListener('click', () => { const open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', String(open)); document.getElementById('menu').hidden = !open; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { m.setAttribute('aria-expanded', 'false'); document.getElementById('menu').hidden = true; } });
+  new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in'))).observe(document.querySelector('.card'));
+</script>
+</body>
+</html>

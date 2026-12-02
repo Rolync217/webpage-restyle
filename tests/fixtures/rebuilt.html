@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Acme Notes | Notes that write themselves</title>
+  <meta name="description" content="Acme Notes turns your meetings into clean, searchable notes.">
+  <meta property="og:title" content="Acme Notes">
+  <link rel="canonical" href="https://acme.example/">
+  <style>
+    :root { --brand: #635bff; --ink: #0a2540; }
+    body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); margin: 0; background: #f6f9fc; }
+    h1, h2 { text-transform: uppercase; letter-spacing: -0.02em; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px; }
+    .button-primary { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--brand); color: #ffffff; }
+    .card { background: #ffffff; border-radius: 16px; padding: 24px; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a href="/"><img src="img/logo.png" alt="Acme Notes logo"></a>
+    <nav class="top-nav">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" class="wrap">
+      <div class="hero-copy">
+        <h1>Notes that write themselves</h1>
+        <p>Acme listens to your meetings and hands you clean notes in seconds.</p>
+        <div class="actions"><a class="button-primary" href="/signup">Start free trial</a></div>
+      </div>
+      <img src="img/hero.png" alt="A meeting summary on a laptop">
+    </section>
+    <section id="features" class="wrap">
+      <h2>Why teams switch</h2>
+      <div class="card"><h3>Searchable</h3><p>Find any decision from any meeting by typing a word.</p></div>
+      <div class="card"><h3>Private</h3><p>Your recordings never leave your account.</p></div>
+      <ul>
+        <li>Works with Zoom and Google Meet</li>
+        <li>Exports to Notion</li>
+      </ul>
+    </section>
+    <section id="pricing" class="wrap">
+      <h2>Plans for every team</h2>
+      <p>Free for 14 days, then $12 per user per month.</p>
+      <a href="/pricing#faq">Read the pricing FAQ</a>
+    </section>
+    <section id="signup" class="wrap">
+      <h2>Get early access</h2>
+      <form name="waitlist" action="/api/waitlist" method="post" class="card">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="team">Team size</label>
+        <select id="team" name="team"><option>1-10</option><option>11-50</option></select>
+        <button type="submit" class="button-primary">Join the waitlist</button>
+      </form>
+    </section>
+    <section id="quotes" class="wrap">
+      <h2>Loved by busy teams</h2>
+      <blockquote>We stopped taking notes by hand in week one.</blockquote>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>&copy; 2026 Acme Notes Inc.</p>
+    <a href="/privacy">Privacy</a>
+    <a href="mailto:hello@acme.example">hello@acme.example</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Acme Notes | Notes that write themselves</title>
+  <meta name="description" content="Acme Notes turns your meetings into clean, searchable notes.">
+  <meta property="og:title" content="Acme Notes">
+  <link rel="canonical" href="https://acme.example/">
+  <style>
+    body { font-family: Arial, sans-serif; color: #222222; margin: 0; }
+    header, section, footer { padding: 24px; }
+    .btn { display: inline-block; padding: 8px 14px; background: #3366cc; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="img/logo.png" alt="Acme Notes logo"></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section id="hero">
+      <h1>Notes that write themselves</h1>
+      <p>Acme listens to your meetings and hands you   clean notes in seconds.</p>
+      <a class="btn" href="/signup">Start free trial</a>
+      <a class="btn" href="/demo">Book a demo</a>
+      <img src="img/hero.png" alt="A meeting summary on a laptop">
+    </section>
+    <section id="features">
+      <h2>Why teams switch</h2>
+      <h3>Searchable</h3>
+      <p>Find any decision from any meeting by typing a word.</p>
+      <h3>Private</h3>
+      <p>Your recordings never leave your account.</p>
+      <ul>
+        <li>Works with Zoom and Google Meet</li>
+        <li>Exports to Notion</li>
+      </ul>
+    </section>
+    <section id="pricing">
+      <h2>Simple, honest pricing</h2>
+      <p>Free for 14 days, then $12 per user per month.</p>
+      <a href="/pricing#faq">Read the pricing FAQ</a>
+    </section>
+    <section id="signup">
+      <h2>Get early access</h2>
+      <form name="waitlist" action="/api/waitlist" method="post">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="team">Team size</label>
+        <select id="team" name="team"><option>1-10</option><option>11-50</option></select>
+        <button type="submit">Join the waitlist</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Acme Notes Inc.</p>
+    <a href="/privacy">Privacy</a>
+    <a href="mailto:hello@acme.example">hello@acme.example</a>
+  </footer>
+</body>
+</html>
