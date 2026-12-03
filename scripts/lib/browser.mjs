@@ -135,7 +135,10 @@ export async function findStuckSeeThrough(page, { gap = 3000, watch = 15000 } = 
     const H = window.innerHeight;
     const lo = H * (0.5 - band / 2), hi = H * (0.5 + band / 2);
     const els = document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,a,button,img,label,summary,blockquote,figcaption,input,select,textarea');
-    els.forEach((el, i) => {
+    // Tag each element the first time it is seen. A position in the page's list is not
+    // stable: a demo that adds and removes lines shifts every index after it.
+    window.__wsaK = window.__wsaK || 0;
+    els.forEach((el) => {
       if (el.closest('[hidden],[aria-hidden="true"],script,style,template')) return;
       if (!el.checkVisibility({ checkVisibilityCSS: true })) return;      // hidden on purpose, not by fading
       const r = el.getBoundingClientRect();
@@ -145,6 +148,8 @@ export async function findStuckSeeThrough(page, { gap = 3000, watch = 15000 } = 
       const text = (el.tagName === 'IMG' ? el.getAttribute('alt') : el.textContent || el.getAttribute('aria-label') || '')
         .replace(/\s+/g, ' ').trim();
       if (!text) return;
+      if (!el.dataset.wsaK) el.dataset.wsaK = String(++window.__wsaK);
+      const i = el.dataset.wsaK;
       out.push({ i, tag: el.tagName.toLowerCase(), text: text.slice(0, 120), y: Math.round(r.top + scrollY),
         see: el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true, opacityProperty: true }) });
     });
@@ -170,17 +175,25 @@ export async function findStuckSeeThrough(page, { gap = 3000, watch = 15000 } = 
   const suspects = [...seen.values()].filter((s) => s.looks >= 2 && !s.visibleOnce);
   const stuckList = [];
   for (const s of suspects) {
-    const shows = await page.evaluate(async ({ i, watch }) => {
-      const el = document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,a,button,img,label,summary,blockquote,figcaption,input,select,textarea')[i];
-      if (!el) return true;
-      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const shows = await page.evaluate(async ({ i, tag, text, watch }) => {
+      const words = (e) => (e.tagName === 'IMG' ? e.getAttribute('alt') : e.textContent || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      const see = (e) => e.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true, opacityProperty: true });
+      // The same element if it is still there; otherwise any element with the same words
+      // (a demo may have re-drawn the line as a new element).
+      const find = () => document.querySelector(`[data-wsa-k="${i}"]`) ||
+        [...document.querySelectorAll(tag)].find((e) => words(e) === text);
+      const first = find();
+      if (!first) return true;
+      first.scrollIntoView({ block: 'center', behavior: 'instant' });
       const until = Date.now() + watch;
       while (Date.now() < until) {
-        if (el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true, opacityProperty: true })) return true;
+        const now = find();
+        if (!now) return true;
+        if (see(now) || [...document.querySelectorAll(tag)].some((e) => words(e) === text && see(e))) return true;
         await new Promise((r) => setTimeout(r, 250));
       }
       return false;
-    }, { i: s.item.i, watch });
+    }, { i: s.item.i, tag: s.item.tag, text: s.item.text, watch });
     if (!shows) stuckList.push(s);
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
