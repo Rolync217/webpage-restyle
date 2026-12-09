@@ -58,7 +58,10 @@ export function extractIA(opts) {
     if (u.hash && u.href.replace(/#.*$/, '') === here) return u.hash;
     let out;
     if (u.protocol === 'file:') {
-      out = (u.href.startsWith(pageDir) ? '/' + u.href.slice(pageDir.length) : u.pathname + u.search + u.hash);
+      // A link to "/blog" on a page opened from disk resolves to the drive root. On Windows that
+      // root carries the drive letter (/D:/blog); drop it so the same page gives the same list on any OS.
+      out = (u.href.startsWith(pageDir) ? '/' + u.href.slice(pageDir.length)
+        : u.pathname.replace(/^\/[A-Za-z]:(?=\/|$)/, '') + u.search + u.hash);
     } else if (selfHosts.has(u.host)) {
       out = u.pathname + u.search + u.hash;
     } else {
