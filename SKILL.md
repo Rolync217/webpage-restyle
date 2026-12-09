@@ -26,10 +26,13 @@ SF Pro) is used only through the system font stack (`-apple-system`), never down
 
 ```bash
 R=~/.claude/skills/webpage-restyle/scripts      # where this skill is installed
-$R/setup.sh                                     # once: checks Node, Chrome, Playwright
-$R/chrome-launch.sh                             # idempotent: the study Chrome on CDP port 9222
-export PW=$(ls -td "$HOME"/.npm/_npx/*/node_modules/playwright 2>/dev/null | head -1)
+node $R/setup.mjs                               # once: checks Node and Chrome, installs Playwright
+node $R/chrome-launch.mjs                       # idempotent: the study Chrome on CDP port 9222
 ```
+
+Works on macOS, Windows and Linux (Claude Code's shell on Windows is Git Bash, so the
+commands above run as written). Chrome is found automatically; set `CHROME_PATH` if it lives
+somewhere unusual.
 
 The study Chrome is a separate, visible Chrome with its own profile (`~/chrome-qa-profile`),
 running alongside the user's normal Chrome. The user watches it work. Every script attaches
@@ -232,8 +235,8 @@ eyes prove it looks right.
 
 | Script | Does |
 |---|---|
-| `setup.sh` | Checks Node, Chrome and Playwright; installs Playwright if missing. |
-| `chrome-launch.sh` | Starts the study Chrome (own profile, CDP 9222) beside the user's normal Chrome. |
+| `setup.mjs` | Checks Node and Chrome; installs the skill's own Playwright (`npm install`). |
+| `chrome-launch.mjs` | Starts the study Chrome (own profile, CDP 9222) beside the user's normal Chrome, on any OS. |
 | `screenshot.js` | Page → PNG (fold, `--full`, `--width` for mobile). |
 | `scroll-capture.js` | N frames scrolling top to bottom (`--lenis` for smooth-scroll sites). |
 | `extract-tokens.js` | Fonts, colours, spacing feel, which animation tools the page loads. |

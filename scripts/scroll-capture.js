@@ -12,7 +12,7 @@
 //           the animations don't update and every frame looks the same.
 
 import { createRequire } from 'module';
-import { execSync } from 'child_process';
+import { loadPlaywright } from './lib/platform.mjs';
 import { existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 
@@ -29,17 +29,12 @@ const useLenis = flags.includes('--lenis');
 const width  = parseInt(flags.find(f => f.startsWith('--width='))?.split('=')[1]  ?? '1440');
 const height = parseInt(flags.find(f => f.startsWith('--height='))?.split('=')[1] ?? '900');
 
-const PW = execSync('ls -td ~/.npm/_npx/*/node_modules/playwright 2>/dev/null | head -1')
-  .toString().trim();
-
-if (!PW || !existsSync(PW)) {
-  console.error('Playwright not found. Run scripts/setup.sh first.');
-  process.exit(1);
-}
+let PW_MOD;
+try { PW_MOD = loadPlaywright(); } catch (e) { console.error(e.message); process.exit(1); }
 
 mkdirSync(outDir, { recursive: true });
 
-const { chromium } = require(PW);
+const { chromium } = PW_MOD;
 
 // A Chrome with every window closed cannot be attached to ("Browser context management is
 // not supported"). Open a blank tab first if it has none.

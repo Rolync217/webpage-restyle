@@ -7,7 +7,7 @@
 //   node screenshot.js <url> <output.png> --width=375   (mobile width)
 
 import { createRequire } from 'module';
-import { execSync } from 'child_process';
+import { loadPlaywright } from './lib/platform.mjs';
 import { existsSync } from 'fs';
 
 const require = createRequire(import.meta.url);
@@ -22,16 +22,10 @@ const fullPage = flags.includes('--full');
 const width  = parseInt(flags.find(f => f.startsWith('--width='))?.split('=')[1]  ?? '1440');
 const height = parseInt(flags.find(f => f.startsWith('--height='))?.split('=')[1] ?? '900');
 
-// Resolve Playwright from the npx cache — no install needed
-const PW = execSync('ls -td ~/.npm/_npx/*/node_modules/playwright 2>/dev/null | head -1')
-  .toString().trim();
+let PW_MOD;
+try { PW_MOD = loadPlaywright(); } catch (e) { console.error(e.message); process.exit(1); }
 
-if (!PW || !existsSync(PW)) {
-  console.error('Playwright not found. Run scripts/setup.sh first.');
-  process.exit(1);
-}
-
-const { chromium } = require(PW);
+const { chromium } = PW_MOD;
 
 // A Chrome with every window closed cannot be attached to ("Browser context management is
 // not supported"). Open a blank tab first if it has none.

@@ -7,10 +7,10 @@
 //     system Google Chrome headless. Used by the tests and for local files, so the
 //     user's QA Chrome is never touched.
 //
-// Playwright is resolved from the npx cache ($PW, else the newest ~/.npm/_npx/*/node_modules/playwright).
+// Playwright is found by lib/platform.mjs ($PW, the skill's own copy, else the npx cache), on any OS.
 
 import { createRequire } from 'module';
-import { execSync } from 'child_process';
+import { loadPlaywright } from './platform.mjs';
 import { existsSync, statSync } from 'fs';
 import { resolve } from 'path';
 import { pathToFileURL } from 'url';
@@ -18,17 +18,7 @@ import { pathToFileURL } from 'url';
 const require = createRequire(import.meta.url);
 
 export function resolvePlaywright() {
-  let pw = process.env.PW;
-  if (!pw || !existsSync(pw)) {
-    try {
-      pw = execSync('ls -td "$HOME"/.npm/_npx/*/node_modules/playwright 2>/dev/null | head -1', { shell: '/bin/bash' })
-        .toString().trim();
-    } catch { pw = ''; }
-  }
-  if (!pw || !existsSync(pw)) {
-    throw new Error('Playwright not found in the npx cache. Run scripts/setup.sh (or `npx playwright --version`) first.');
-  }
-  return require(pw);
+  return loadPlaywright();
 }
 
 // A Chrome with every window closed cannot be attached to ("Browser context management is

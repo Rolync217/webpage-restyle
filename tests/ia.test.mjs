@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -188,7 +188,7 @@ test('visual-compare builds the Reference | before | after images', () => {
 
 test('verify.mjs runs the whole loop and fails, then passes after the fix', () => {
   const work = join(tmp, 'work');
-  spawnSync('mkdir', ['-p', work]);
+  mkdirSync(work, { recursive: true });
   writeFileSync(join(work, 'original-ia.json'), readFileSync(ORIG));
   writeFileSync(join(work, 'tokens.json'), readFileSync(F('tokens.json')));
   const bad = node('verify.mjs', [`--work=${work}`, `--rebuilt=${F('rebuilt.html')}`, '--headless']);
