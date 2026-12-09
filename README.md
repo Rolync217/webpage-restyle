@@ -39,13 +39,15 @@ It **measures and rebuilds**. It never copies the other site's code, images, log
 
 - [Claude Code](https://claude.com/claude-code)
 - [Google Chrome](https://google.com/chrome)
-- [Node.js](https://nodejs.org) (LTS)
+- [Node.js](https://nodejs.org) 18 or newer
+
+Works on macOS, Windows and Linux.
 
 ## Install
 
 ```bash
 git clone https://github.com/Rolync217/webpage-restyle.git ~/.claude/skills/webpage-restyle
-~/.claude/skills/webpage-restyle/scripts/setup.sh
+node ~/.claude/skills/webpage-restyle/scripts/setup.mjs
 ```
 
 ## Use

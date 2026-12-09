@@ -1,0 +1,26 @@
+name: tests
+
+# Runs the skill's own tests on Windows and Linux (macOS is tested on the author's Mac).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Setup (checks Chrome, installs Playwright)
+        run: node scripts/setup.mjs
+      - name: Tests
+        run: node --test tests/

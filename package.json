@@ -1,0 +1,16 @@
+{
+  "name": "webpage-restyle",
+  "private": true,
+  "description": "Claude Code skill: clone a website's look onto your own page, and prove none of your content was lost.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "chrome": "node scripts/chrome-launch.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  }
+}
